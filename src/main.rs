@@ -1,4 +1,5 @@
 use enigo::{Coordinate, Enigo, Mouse, Settings};
+use std::io::Write;
 use std::thread::sleep;
 use std::time::Duration;
 
@@ -13,7 +14,8 @@ fn main() {
             eprintln!("Error: {}", e);
         }
 
-        println!("{} jiggle", rotation(counter));
+        print!("\r{} jiggle", rotation(counter));
+        std::io::stdout().flush().unwrap();
         positive = !positive;
         counter += 1;
         counter %= usize::MAX;
