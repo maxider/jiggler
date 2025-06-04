@@ -21,6 +21,7 @@ fn main() {
         println!("{} jiggle", rotation(counter));
         positive = !positive;
         counter += 1;
+        counter %= usize::MAX;
         sleep(Duration::from_millis(1000));
     }
 }
